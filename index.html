@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💕 Love Digital — by Athar & Ichiro</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Dancing+Script:wght@700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8607a;
+    --blush: #f4a0b0;
+    --cream: #fdf6f0;
+    --wine: #8b2252;
+    --gold: #d4a853;
+    --dark: #1a0a10;
+    --petal: #fce4ec;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 20px; height: 20px;
+    background: var(--rose);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease, opacity 0.3s;
+    mix-blend-mode: screen;
+  }
+  .cursor-trail {
+    width: 8px; height: 8px;
+    background: var(--blush);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.3s ease;
+    opacity: 0.6;
+  }
+
+  /* ─── PARTICLES ─── */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .heart-particle {
+    position: absolute;
+    font-size: 14px;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    z-index: 100;
+    padding: 20px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(26,10,16,0.9), transparent);
+    backdrop-filter: blur(4px);
+  }
+  .nav-logo {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--rose);
+    text-shadow: 0 0 20px rgba(232,96,122,0.5);
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    opacity: 0.7;
+    transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--rose); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 100px 20px 60px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 80% at 50% 40%, rgba(139,34,82,0.25) 0%, rgba(26,10,16,1) 70%);
+    z-index: -1;
+  }
+  .hero-bg::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,96,122,0.15) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -60%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{transform:translate(-50%,-60%) scale(1);} 50%{transform:translate(-50%,-60%) scale(1.15);} }
+
+  .hero-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 1;
+    font-weight: 700;
+    margin-bottom: 16px;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+  .hero-title span { color: var(--rose); font-style: italic; }
+  .hero-sub {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(1.4rem, 3vw, 2.4rem);
+    color: var(--blush);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+  .hero-desc {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    max-width: 620px;
+    color: rgba(253,246,240,0.7);
+    margin-bottom: 60px;
+    opacity: 0;
+    animation: fadeUp 1s 1.2s forwards;
+  }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 40px;
+    border: 1px solid var(--rose);
+    color: var(--cream);
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.4s;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s forwards;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--rose);
+    transform: translateX(-100%);
+    transition: transform 0.4s;
+    z-index: -1;
+  }
+  .hero-cta:hover::before { transform: translateX(0); }
+  .hero-cta:hover { border-color: var(--rose); }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.5;
+    animation: bounce 2s ease-in-out infinite;
+  }
+  .scroll-indicator span { font-family:'Montserrat',sans-serif; font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; }
+  @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(8px);} }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION COMMON ─── */
+  section { position: relative; z-index: 1; }
+  .section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .section-title em { color: var(--rose); font-style: italic; }
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, var(--rose), transparent);
+    margin: 24px 0;
+  }
+
+  /* ─── PRODUCTS SHOWCASE ─── */
+  #products {
+    padding: 120px 60px;
+    background: linear-gradient(180deg, var(--dark) 0%, #0f0508 50%, var(--dark) 100%);
+  }
+  #products .intro {
+    max-width: 480px;
+    margin-bottom: 80px;
+  }
+  #products .intro p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(253,246,240,0.65);
+  }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2px;
+  }
+  .product-card {
+    position: relative;
+    padding: 48px 40px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(232,96,122,0.1);
+    overflow: hidden;
+    transition: all 0.5s;
+    cursor: pointer;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232,96,122,0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .product-card:hover::before { opacity: 1; }
+  .product-card:hover { border-color: rgba(232,96,122,0.4); transform: translateY(-4px); }
+
+  .product-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: rgba(232,96,122,0.12);
+    position: absolute;
+    top: 20px; right: 30px;
+    transition: color 0.5s;
+  }
+  .product-card:hover .product-number { color: rgba(232,96,122,0.25); }
+
+  .product-icon {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+    display: block;
+    filter: drop-shadow(0 0 12px rgba(232,96,122,0.4));
+  }
+  .product-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    margin-bottom: 12px;
+    color: var(--cream);
+  }
+  .product-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 16px;
+    display: block;
+  }
+  .product-desc {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: rgba(253,246,240,0.55);
+  }
+  .product-line {
+    width: 0;
+    height: 1px;
+    background: var(--rose);
+    margin-top: 24px;
+    transition: width 0.5s;
+  }
+  .product-card:hover .product-line { width: 60px; }
+
+  /* ─── BIOGRAPHY / ABOUT ─── */
+  #about {
+    padding: 120px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    background: #0f0508;
+  }
+  .about-visual {
+    position: relative;
+    aspect-ratio: 3/4;
+    max-width: 420px;
+  }
+  .about-frame {
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(232,96,122,0.3);
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(232,96,122,0.04);
+    overflow: hidden;
+  }
+  .about-frame-inner {
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+    border: 1px solid rgba(232,96,122,0.15);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    padding: 40px;
+  }
+  .about-frame-inner .big-heart {
+    font-size: 5rem;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(232,96,122,0.6));
+  }
+  @keyframes heartbeat {
+    0%,100%{transform:scale(1);}
+    14%{transform:scale(1.15);}
+    28%{transform:scale(1);}
+    42%{transform:scale(1.1);}
+  }
+  .about-frame-corner {
+    position: absolute;
+    width: 24px; height: 24px;
+    border-color: var(--rose);
+    border-style: solid;
+    opacity: 0.6;
+  }
+  .about-frame-corner.tl { top: 0; left: 0; border-width: 2px 0 0 2px; }
+  .about-frame-corner.tr { top: 0; right: 0; border-width: 2px 2px 0 0; }
+  .about-frame-corner.bl { bottom: 0; left: 0; border-width: 0 0 2px 2px; }
+  .about-frame-corner.br { bottom: 0; right: 0; border-width: 0 2px 2px 0; }
+
+  .about-badge {
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: var(--wine);
+    border: 2px solid var(--rose);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.6;
+    animation: spin-badge 20s linear infinite;
+  }
+  @keyframes spin-badge { to { transform: rotate(360deg); } }
+  .about-badge .badge-center {
+    animation: spin-badge 20s linear infinite reverse;
+    font-size: 1.5rem;
+  }
+
+  .about-text .section-title { margin-bottom: 8px; }
+  .about-text p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: rgba(253,246,240,0.65);
+    margin-bottom: 20px;
+  }
+  .team-names {
+    display: flex;
+    gap: 32px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+  .team-member {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .member-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-style: italic;
+  }
+  .member-handle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--rose);
+  }
+
+  /* ─── FEATURES STRIP ─── */
+  #features {
+    padding: 80px 60px;
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .features-ticker {
+    display: flex;
+    gap: 60px;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+    margin-bottom: 16px;
+  }
+  .features-ticker span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: rgba(253,246,240,0.3);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .features-ticker span::after { content: '♥'; color: var(--rose); }
+  @keyframes ticker { from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ─── CONTACT / FOOTER ─── */
+  footer {
+    padding: 100px 60px 60px;
+    background: linear-gradient(180deg, #0f0508 0%, #08020a 100%);
+    border-top: 1px solid rgba(232,96,122,0.15);
+    text-align: center;
+  }
+  .footer-heart {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 32px;
+    filter: drop-shadow(0 0 16px rgba(232,96,122,0.5));
+    animation: heartbeat 2s ease-in-out infinite;
+  }
+  .footer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem,3vw,2.5rem);
+    margin-bottom: 16px;
+  }
+  .footer-subtitle {
+    font-size: 1rem;
+    color: rgba(253,246,240,0.55);
+    margin-bottom: 48px;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+  .footer-contact {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-bottom: 64px;
+  }
+  .contact-person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .contact-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--wine), var(--rose));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    border: 2px solid rgba(232,96,122,0.4);
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .contact-avatar:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(232,96,122,0.4);
+  }
+  .contact-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+  }
+  .contact-ig {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--rose);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: opacity 0.3s;
+    padding: 8px 16px;
+    border: 1px solid rgba(232,96,122,0.3);
+    border-radius: 100px;
+  }
+  .contact-ig:hover { opacity: 0.8; background: rgba(232,96,122,0.1); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding-top: 32px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: rgba(253,246,240,0.3);
+    text-transform: uppercase;
+  }
+  .footer-bottom a { color: var(--rose); text-decoration: none; }
+
+  /* ─── ILOVEYOU ANIMATION SECTION ─── */
+  #iloveyou {
+    padding: 120px 60px;
+    text-align: center;
+    background: radial-gradient(ellipse at center, rgba(139,34,82,0.2) 0%, #0f0508 70%);
+    overflow: hidden;
+    position: relative;
+  }
+  .ily-words {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin: 60px 0;
+  }
+  .ily-word {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    font-weight: 700;
+    opacity: 0;
+    animation: ily-reveal 0.8s forwards;
+    position: relative;
+  }
+  .ily-word:nth-child(1) { animation-delay: 0.2s; color: var(--cream); }
+  .ily-word:nth-child(2) { animation-delay: 0.7s; color: var(--rose); font-style: italic; }
+  .ily-word:nth-child(3) { animation-delay: 1.2s; color: var(--cream); }
+  @keyframes ily-reveal {
+    from { opacity: 0; transform: translateY(60px) scale(0.8); filter: blur(10px); }
+    to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  }
+  .ily-word::after {
+    content: '';
+    position: absolute;
+    bottom: -8px; left: 50%;
+    transform: translateX(-50%);
+    width: 0; height: 2px;
+    background: var(--rose);
+    animation: underline-grow 1s 1.8s forwards;
+  }
+  @keyframes underline-grow { to { width: 100%; } }
+
+  /* ─── COUNTDOWN ─── */
+  #countdown {
+    padding: 80px 60px;
+    background: var(--dark);
+  }
+  .countdown-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    margin-top: 60px;
+  }
+  .countdown-box {
+    text-align: center;
+    min-width: 120px;
+    padding: 32px 20px;
+    border: 1px solid rgba(232,96,122,0.2);
+    position: relative;
+    overflow: hidden;
+    background: rgba(232,96,122,0.03);
+  }
+  .countdown-box::before {
+    content:'';
+    position:absolute;
+    bottom:0;left:0;
+    width:100%;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--rose), transparent);
+  }
+  .countdown-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--rose);
+    display: block;
+    text-shadow: 0 0 30px rgba(232,96,122,0.4);
+    transition: transform 0.2s;
+  }
+  .countdown-lbl {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: rgba(253,246,240,0.4);
+    margin-top: 8px;
+    display: block;
+  }
+
+  /* ─── LOVE LETTER ─── */
+  #letter {
+    padding: 120px 60px;
+    background: #0f0508;
+    display: flex;
+    justify-content: center;
+  }
+  .letter-paper {
+    max-width: 680px;
+    width: 100%;
+    background: rgba(253,246,240,0.03);
+    border: 1px solid rgba(232,96,122,0.2);
+    padding: 64px 72px;
+    position: relative;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+  .letter-paper::before {
+    content: '❧';
+    position: absolute;
+    top: 24px; right: 32px;
+    font-size: 2rem;
+    color: var(--rose);
+    opacity: 0.4;
+  }
+  .letter-date {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 32px;
+    display: block;
+  }
+  .letter-greeting {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2rem;
+    color: var(--rose);
+    margin-bottom: 24px;
+    display: block;
+  }
+  .letter-body {
+    font-size: 1rem;
+    line-height: 2;
+    color: rgba(253,246,240,0.7);
+    font-style: italic;
+    margin-bottom: 40px;
+  }
+  .letter-sign {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.6rem;
+    color: var(--blush);
+    display: block;
+    text-align: right;
+  }
+  .letter-seal {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 2.5rem;
+    filter: drop-shadow(0 0 12px rgba(232,96,122,0.5));
+  }
+
+  /* ─── MINI GAME ─── */
+  #game {
+    padding: 100px 60px;
+    background: var(--dark);
+    text-align: center;
+  }
+  .game-wrapper {
+    max-width: 600px;
+    margin: 60px auto 0;
+    background: rgba(232,96,122,0.04);
+    border: 1px solid rgba(232,96,122,0.15);
+    padding: 48px;
+    position: relative;
+  }
+  .game-display {
+    font-size: 4rem;
+    margin: 32px 0;
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .game-score {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .game-btn {
+    padding: 14px 32px;
+    background: var(--rose);
+    border: none;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin: 8px;
+  }
+  .game-btn:hover { background: var(--wine); transform: translateY(-2px); }
+  .game-msg {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.8rem;
+    color: var(--rose);
+    min-height: 48px;
+    margin-top: 16px;
+  }
+
+  /* ─── GALLERY ─── */
+  #gallery {
+    padding: 100px 60px;
+    background: #0f0508;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 220px 220px;
+    gap: 4px;
+    margin-top: 60px;
+  }
+  .gallery-item {
+    background: rgba(232,96,122,0.06);
+    border: 1px solid rgba(232,96,122,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: pointer;
+  }
+  .gallery-item:first-child { grid-row: span 2; font-size: 5rem; }
+  .gallery-item:hover { border-color: rgba(232,96,122,0.5); background: rgba(232,96,122,0.12); }
+  .gallery-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: rgba(253,246,240,0.5);
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    #products, #about, #features, #iloveyou, #countdown, #letter, #game, #gallery, footer {
+      padding-left: 24px; padding-right: 24px;
+    }
+    #about { grid-template-columns: 1fr; }
+    .about-visual { max-width: 320px; margin: 0 auto; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: auto; grid-column: span 2; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursorTrail"></div>
+<div id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Love Digital</div>
+  <ul class="nav-links">
+    <li><a href="#products">Produk</a></li>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#gallery">Galeri</a></li>
+    <li><a href="#game">Game</a></li>
+    <li><a href="#letter">Letter</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-eyebrow">✦ Digital Romance Studio ✦</p>
+  <h1 class="hero-title">Love <span>Digital</span></h1>
+  <p class="hero-sub">Ungkapkan Perasaanmu dengan Cara yang Tak Terlupakan</p>
+  <p class="hero-desc">Kami menghadirkan hadiah digital romantis — dari confession link, anniversary gift, hingga mini website cinta yang akan membuat pasanganmu tersenyum dan terharu.</p>
+  <a href="#products" class="hero-cta">Jelajahi Produk ↓</a>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+      <rect x="1" y="1" width="14" height="22" rx="7" stroke="rgba(253,246,240,0.3)" stroke-width="1.5"/>
+      <circle cx="8" cy="7" r="2" fill="rgba(253,246,240,0.5)"><animate attributeName="cy" values="7;15;7" dur="2s" repeatCount="indefinite"/></circle>
+    </svg>
+  </div>
+</section>
+
+<!-- I LOVE YOU ANIMATION -->
+<section id="iloveyou">
+  <span class="section-label">✦ Ekspresi Cinta</span>
+  <div class="ily-words">
+    <span class="ily-word">I</span>
+    <span class="ily-word">Love</span>
+    <span class="ily-word">You</span>
+  </div>
+  <p style="font-size:1.05rem;line-height:1.9;color:rgba(253,246,240,0.5);max-width:520px;margin:0 auto;font-style:italic;">
+    Tiga kata sederhana yang bisa mengubah segalanya. Sampaikan dengan cara yang paling indah.
+  </p>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="intro">
+    <span class="section-label">✦ Layanan Kami</span>
+    <h2 class="section-title">Hadiah <em>Digital</em> yang Menyentuh Hati</h2>
+    <div class="divider"></div>
+    <p>Setiap momen cinta layak dirayakan dengan cara yang istimewa. Kami menghadirkan berbagai produk digital romantis yang personal dan berkesan.</p>
+  </div>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <span class="product-number">01</span>
+      <span class="product-icon">🔗</span>
+      <h3 class="product-name">Link Confession</h3>
+      <span class="product-tag">Romantic Reveal</span>
+      <p class="product-desc">Sebuah halaman web cantik untuk mengungkapkan perasaanmu. Kirim linknya, dan biarkan hati berbicara lewat layar.</p>
+      <div class="product-line"></div>
+    </div>
+    <div class="product-card">
+      <span class="product-number">02</span>
+      <span class="product-icon">🎁</span>
+      <h3 class="product-name">Gift Digital Anniversary</h3>
+      <span class="product-tag">Anniversary Special</span>
+      <p class="product-desc">Hadiah digital eksklusif untuk merayakan hari jadi. Penuh kenangan, penuh cinta, penuh kejutan yang tak terlupakan.</p>
+      <div class="product-line"></div>
+    </div>
+    <div class="product-card">
+      <span class="product-number">03</span>
+      <span class="product-icon">⏳</span>
+      <h3 class="product-name">Web Countdown Hubungan</h3>
+      <span class="product-tag">Relationship Timer</span>
+      <p class="product-desc">Hitung setiap detik, menit, jam, dan hari perjalanan cintamu. Tampilkan dengan bangga berapa lama kalian bersama.</p>
+      <div class="product-line"></div>
+    </div>
+    <div class="product-card">
+      <span class="product-number">04</span>
+      <span class="product-icon">💌</span>
+      <h3 class="product-name">Love Letter Digital</h3>
+      <span class="product-tag">Handcrafted Words</span>
+      <p class="product-desc">Surat cinta yang ditulis dengan penuh rasa, dikemas dalam desain yang elegan. Lebih dari sekadar pesan biasa.</p>
+      <div class="product-line"></div>
+    </div>
+    <div class="product-card">
+      <span class="product-number">05</span>
+      <span class="product-icon">🌐</span>
+      <h3 class="product-name">Mini Website Romantis</h3>
+      <span class="product-tag">Personal Web</span>
+      <p class="product-desc">Website personal yang dirancang khusus untuk pasanganmu — dengan nama, foto, cerita, dan semua memori kalian.</p>
+      <div class="product-line"></div>
+    </div>
+    <div class="product-card">
+      <span class="product-number">06</span>
+      <span class="product-icon">👤</span>
+      <h3 class="product-name">Link Biodata Pasangan</h3>
+      <span class="product-tag">Couple Profile</span>
+      <p class="product-desc">Biodata digital yang memperkenalkan kisah kalian berdua — siapa dia, siapa kamu, dan bagaimana kalian bertemu.</p>
+      <div class="product-line"></div>
+    </div>
+    <div class="product-card">
+      <span class="product-number">07</span>
+      <span class="product-icon">📸</span>
+      <h3 class="product-name">Galeri Foto Couple</h3>
+      <span class="product-tag">Memory Album</span>
+      <p class="product-desc">Album foto digital yang menampilkan momen-momen terbaik kalian dalam tampilan yang artistik dan penuh kasih.</p>
+      <div class="product-line"></div>
+    </div>
+    <div class="product-card">
+      <span class="product-number">08</span>
+      <span class="product-icon">🎮</span>
+      <h3 class="product-name">Mini Game Cinta</h3>
+      <span class="product-tag">Interactive Fun</span>
+      <p class="product-desc">Game seru yang bisa dimainkan berdua atau dijadikan kejutan. Lucu, manis, dan penuh tawa bareng pasangan.</p>
+      <div class="product-line"></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY PLACEHOLDER -->
+<section id="gallery">
+  <span class="section-label">✦ Galeri Contoh</span>
+  <h2 class="section-title">Koleksi <em>Karya</em> Kami</h2>
+  <div class="divider"></div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      💕
+      <span class="gallery-label">Couple Photo Album</span>
+    </div>
+    <div class="gallery-item">
+      🌹
+      <span class="gallery-label">Anniversary Gift</span>
+    </div>
+    <div class="gallery-item">
+      💌
+      <span class="gallery-label">Love Letter</span>
+    </div>
+    <div class="gallery-item">
+      ⏰
+      <span class="gallery-label">Countdown Web</span>
+    </div>
+    <div class="gallery-item">
+      🎊
+      <span class="gallery-label">Confession Link</span>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown">
+  <div style="text-align:center">
+    <span class="section-label" style="display:block;text-align:center">✦ Demo Fitur</span>
+    <h2 class="section-title">Hitung <em>Waktu</em> Bersama</h2>
+    <div class="divider" style="margin:24px auto"></div>
+    <p style="color:rgba(253,246,240,0.5);font-size:1rem;max-width:480px;margin:0 auto 16px;font-style:italic;">
+      Contoh countdown sejak akun Love Digital dibuat — setiap detik berharga.
+    </p>
+    <p style="color:rgba(253,246,240,0.3);font-family:'Montserrat',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0">
+      Tanggal mulai: 01 Juni 2024
+    </p>
+  </div>
+  <div class="countdown-wrapper" id="countdownDisplay">
+    <div class="countdown-box"><span class="countdown-num" id="cd-days">000</span><span class="countdown-lbl">Hari</span></div>
+    <div class="countdown-box"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-lbl">Jam</span></div>
+    <div class="countdown-box"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-lbl">Menit</span></div>
+    <div class="countdown-box"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-lbl">Detik</span></div>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section id="letter">
+  <div class="letter-paper">
+    <span class="letter-date">01 Juni 2025 · Digital Letter</span>
+    <span class="letter-greeting">Kepada Yang Tersayang,</span>
+    <p class="letter-body">
+      Ada kata-kata yang terlalu indah untuk diucapkan begitu saja, terlalu berharga untuk tenggelam dalam percakapan sehari-hari. Maka kami hadirkan sebuah cara baru — sebuah surat digital yang menyimpan setiap perasaan dengan penuh ketulusan.
+      <br><br>
+      Setiap huruf yang tertulis adalah doa, setiap kalimat adalah kenangan, dan setiap halaman adalah janji yang tak lekang oleh waktu. Karena cinta yang sesungguhnya layak untuk dikenang selamanya.
+      <br><br>
+      Biarkan kata-kata menjadi jembatan antara dua hati yang saling menyayangi.
+    </p>
+    <span class="letter-sign">Dengan sepenuh cinta, <br>Love Digital ♥</span>
+    <div class="letter-seal">💝</div>
+  </div>
+</section>
+
+<!-- MINI GAME -->
+<section id="game">
+  <span class="section-label" style="display:block;text-align:center">✦ Interactive</span>
+  <h2 class="section-title" style="text-align:center">Mini <em>Game</em> Cinta</h2>
+  <div class="divider" style="margin:24px auto"></div>
+  <div class="game-wrapper">
+    <p style="color:rgba(253,246,240,0.5);font-size:0.95rem;font-style:italic;line-height:1.8;margin-bottom:16px">
+      Klik hati yang muncul secepat mungkin! Kumpulkan cinta sebanyak-banyaknya. 💕
+    </p>
+    <div class="game-score">Skor: <span id="score">0</span> &nbsp;|&nbsp; Waktu: <span id="timer">15</span>s</div>
+    <div class="game-display" id="gameDisplay">❤️</div>
+    <div class="game-msg" id="gameMsg">Siap bermain?</div>
+    <button class="game-btn" id="startBtn" onclick="startGame()">Mulai Game ♥</button>
+  </div>
+</section>
+
+<!-- ABOUT / BIOGRAPHY -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-frame">
+      <div class="about-frame-corner tl"></div>
+      <div class="about-frame-corner tr"></div>
+      <div class="about-frame-corner bl"></div>
+      <div class="about-frame-corner br"></div>
+      <div class="about-frame-inner">
+        <span class="big-heart">💕</span>
+        <div style="font-family:'Dancing Script',cursive;font-size:1.8rem;color:var(--rose)">Athar & Ichiro</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(253,246,240,0.4);line-height:1.8">Digital Romance<br>Creators</div>
+      </div>
+    </div>
+    <div class="about-badge">
+      <span class="badge-center">✦</span>
+      Love · Digital · Studio · &nbsp;
+    </div>
+  </div>
+  <div class="about-text">
+    <span class="section-label">✦ Tentang Kami</span>
+    <h2 class="section-title">Dua Jiwa, <em>Satu Visi</em></h2>
+    <div class="divider"></div>
+    <p>
+      Kami adalah Athar dan Ichiro — dua orang yang percaya bahwa cinta bisa diekspresikan lewat teknologi dengan cara yang paling menyentuh hati.
+    </p>
+    <p>
+      Love Digital lahir dari keinginan kami untuk membantu siapapun yang ingin mengungkapkan perasaannya dengan cara yang unik, personal, dan tak terlupakan. Setiap produk kami dibuat dengan penuh perhatian dan dedikasi.
+    </p>
+    <p>
+      Dari confession link sederhana hingga mini website anniversary yang penuh kenangan — kami ada untuk membuat momen cintamu menjadi karya yang abadi.
+    </p>
+    <div class="team-names">
+      <div class="team-member">
+        <span class="member-name">Athar</span>
+        <span class="member-handle">Creative Director</span>
+        <a href="https://instagram.com/athar_.19" target="_blank" style="margin-top:6px;font-family:'Montserrat',sans-serif;font-size:0.65rem;color:var(--rose);text-decoration:none">📸 @athar_.19</a>
+      </div>
+      <div class="team-member">
+        <span class="member-name">Ichiro</span>
+        <span class="member-handle">Digital Crafter</span>
+        <a href="https://instagram.com/juliandaichi" target="_blank" style="margin-top:6px;font-family:'Montserrat',sans-serif;font-size:0.65rem;color:var(--rose);text-decoration:none">📸 @juliandaichi</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES TICKER -->
+<section id="features">
+  <div class="features-ticker" id="ticker">
+    <span>Link Confession</span>
+    <span>Gift Anniversary</span>
+    <span>Web Countdown</span>
+    <span>Love Letter</span>
+    <span>Mini Website</span>
+    <span>Biodata Pasangan</span>
+    <span>Galeri Couple</span>
+    <span>Mini Game</span>
+    <span>Link Confession</span>
+    <span>Gift Anniversary</span>
+    <span>Web Countdown</span>
+    <span>Love Letter</span>
+    <span>Mini Website</span>
+    <span>Biodata Pasangan</span>
+    <span>Galeri Couple</span>
+    <span>Mini Game</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-heart">💝</span>
+  <h2 class="footer-title">Wujudkan Hadiah Digital Impianmu</h2>
+  <p class="footer-subtitle">
+    Tertarik dengan layanan kami? Hubungi langsung Athar atau Ichiro via Instagram. Kami siap membantu membuat momen cintamu menjadi tak terlupakan.
+  </p>
+
+  <div class="footer-contact">
+    <div class="contact-person">
+      <div class="contact-avatar">👦🏻</div>
+      <span class="contact-name">Athar</span>
+      <a href="https://instagram.com/athar_.19" target="_blank" class="contact-ig">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        @athar_.19
+      </a>
+    </div>
+    <div style="display:flex;align-items:center;font-size:2rem;opacity:0.3">♥</div>
+    <div class="contact-person">
+      <div class="contact-avatar">🧑🏻</div>
+      <span class="contact-name">Ichiro</span>
+      <a href="https://instagram.com/juliandaichi" target="_blank" class="contact-ig">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+        </svg>
+        @juliandaichi
+      </a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Love Digital · Crafted with ♥ by <a href="https://instagram.com/athar_.19">@athar_.19</a> & <a href="https://instagram.com/juliandaichi">@juliandaichi</a></p>
+    <p style="margin-top:8px;opacity:0.5">Jika minat, hubungi kami via Instagram · Respons cepat & harga bersahabat</p>
+  </div>
+</footer>
+
+<script>
+  // ─── CURSOR ───
+  const cursor = document.getElementById('cursor');
+  const trail = document.getElementById('cursorTrail');
+  let mx = 0, my = 0, tx = 0, ty = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 10}px, ${my - 10}px)`;
+  });
+  setInterval(() => {
+    tx += (mx - tx) * 0.15;
+    ty += (my - ty) * 0.15;
+    trail.style.transform = `translate(${tx - 4}px, ${ty - 4}px)`;
+  }, 16);
+
+  // ─── PARTICLES ───
+  const particleContainer = document.getElementById('particles');
+  const emojis = ['❤️','💕','💖','💗','💝','🌸','✨'];
+  function createParticle() {
+    const p = document.createElement('div');
+    p.className = 'heart-particle';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (Math.random() * 8 + 6) + 's';
+    p.style.animationDelay = Math.random() * 4 + 's';
+    p.style.fontSize = (Math.random() * 12 + 10) + 'px';
+    particleContainer.appendChild(p);
+    setTimeout(() => p.remove(), 14000);
+  }
+  setInterval(createParticle, 600);
+  for (let i = 0; i < 10; i++) createParticle();
+
+  // ─── COUNTDOWN ───
+  function updateCountdown() {
+    const start = new Date('2024-06-01T00:00:00');
+    const now = new Date();
+    let diff = Math.abs(now - start) / 1000;
+    const days = Math.floor(diff / 86400); diff %= 86400;
+    const hours = Math.floor(diff / 3600); diff %= 3600;
+    const mins = Math.floor(diff / 60);
+    const secs = Math.floor(diff % 60);
+    document.getElementById('cd-days').textContent = String(days).padStart(3,'0');
+    document.getElementById('cd-hours').textContent = String(hours).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(mins).padStart(2,'0');
+    const el = document.getElementById('cd-secs');
+    el.style.transform = 'scale(1.2)';
+    el.textContent = String(secs).padStart(2,'0');
+    setTimeout(() => el.style.transform = 'scale(1)', 150);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ─── MINI GAME ───
+  let score = 0, gameActive = false, gameTimer = null, heartTimer = null;
+  const hearts = ['❤️','💕','💖','💗','💝','🥰','😍'];
+  const messages = ['Wah, kenceng banget!','Kamu romantis!','Klik terus sayang!','Mantap sekali!','Wah ada yang jatuh cinta nih!','Hebat!'];
+
+  function startGame() {
+    score = 0;
+    let timeLeft = 15;
+    gameActive = true;
+    document.getElementById('score').textContent = 0;
+    document.getElementById('timer').textContent = 15;
+    document.getElementById('gameMsg').textContent = 'GO!';
+    document.getElementById('startBtn').disabled = true;
+    document.getElementById('startBtn').style.opacity = '0.5';
+    spawnHeart();
+    gameTimer = setInterval(() => {
+      timeLeft--;
+      document.getElementById('timer').textContent = timeLeft;
+      if (timeLeft <= 0) {
+        clearInterval(gameTimer);
+        clearTimeout(heartTimer);
+        gameActive = false;
+        document.getElementById('gameDisplay').innerHTML = '🎉';
+        document.getElementById('gameMsg').textContent = `Selesai! Skormu: ${score} 💕`;
+        document.getElementById('startBtn').disabled = false;
+        document.getElementById('startBtn').style.opacity = '1';
+        document.getElementById('startBtn').textContent = 'Main Lagi ♥';
+      }
+    }, 1000);
+  }
+
+  function spawnHeart() {
+    if (!gameActive) return;
+    const display = document.getElementById('gameDisplay');
+    const h = hearts[Math.floor(Math.random() * hearts.length)];
+    display.innerHTML = `<span onclick="clickHeart(this)" style="cursor:pointer;display:inline-block;transition:transform 0.1s;font-size:clamp(3rem,8vw,5rem)" class="game-heart">${h}</span>`;
+    heartTimer = setTimeout(spawnHeart, 1200);
+  }
+
+  function clickHeart(el) {
+    if (!gameActive) return;
+    el.style.transform = 'scale(0)';
+    score++;
+    document.getElementById('score').textContent = score;
+    const msg = messages[Math.floor(Math.random() * messages.length)];
+    document.getElementById('gameMsg').textContent = msg;
+    clearTimeout(heartTimer);
+    setTimeout(spawnHeart, 300);
+  }
+
+  // ─── SCROLL REVEAL ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card, .gallery-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
